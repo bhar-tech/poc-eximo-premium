@@ -1,0 +1,539 @@
+<style>
+  #ex2-root {
+    --bg: #F7F7FC;
+    --card: #FFFFFF;
+    --border: #EAE8F5;
+    --ink: #16152D;
+    --muted: #6C6A85;
+    --violet: #5B3DF5;
+    --violet-dark: #4126D6;
+    --magenta: #C13BE0;
+    --grad: linear-gradient(120deg, #5B3DF5 0%, #8A3DEA 55%, #C13BE0 100%);
+    --green: #16A34A;
+    --green-bg: #E9F9EF;
+    --amber: #F59E0B;
+    --amber-bg: #FEF3E0;
+    --red: #E1483F;
+    --red-bg: #FDEBEA;
+    --display: 'Sora', 'Manrope', -apple-system, sans-serif;
+    --body: 'Inter', -apple-system, sans-serif;
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--bg);
+    min-height: 100vh;
+  }
+  #ex2-root *, #ex2-root *::before, #ex2-root *::after { box-sizing: border-box; }
+  .ex2-shell { max-width: 880px; margin: 0 auto; padding: 0 20px 70px; }
+
+  .ex2-topbar {
+    background: var(--grad);
+    padding: 22px 28px;
+    border-radius: 0 0 24px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 30px;
+    box-shadow: 0 14px 30px -14px rgba(91,61,245,0.55);
+  }
+  .ex2-logo { display: flex; align-items: center; gap: 10px; }
+  .ex2-logomark {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: rgba(255,255,255,0.22); position: relative; flex-shrink: 0;
+  }
+  .ex2-logomark::before, .ex2-logomark::after {
+    content: ''; position: absolute; border-radius: 3px; background: #fff;
+  }
+  .ex2-logomark::before { width: 12px; height: 12px; top: 6px; left: 6px; }
+  .ex2-logomark::after { width: 8px; height: 8px; bottom: 5px; right: 5px; background: rgba(255,255,255,0.7); }
+  .ex2-brand { font-family: var(--display); font-weight: 700; font-size: 19px; color: #fff; letter-spacing: -0.2px; }
+  .ex2-brand small { display: block; font-family: var(--body); font-weight: 500; font-size: 11px; color: rgba(255,255,255,0.8); letter-spacing: 0.3px; }
+  .ex2-badge { background: rgba(255,255,255,0.18); color: #fff; font-size: 11.5px; font-weight: 600; padding: 7px 14px; border-radius: 100px; letter-spacing: 0.2px; }
+
+  .ex2-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 30px 30px 32px; margin-bottom: 22px;
+    box-shadow: 0 2px 10px -4px rgba(22,21,45,0.06);
+  }
+  .ex2-eyebrow { font-family: var(--body); font-weight: 700; font-size: 11.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--violet); margin-bottom: 10px; }
+  .ex2-h1 { font-family: var(--display); font-size: 25px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.3px; }
+  .ex2-sub { font-size: 14.5px; color: var(--muted); line-height: 1.6; margin: 0 0 24px; }
+
+  .ex2-label { font-size: 12.5px; font-weight: 600; color: var(--ink); display: block; margin-bottom: 7px; }
+  .ex2-field { margin-bottom: 18px; }
+  .ex2-select, .ex2-input {
+    width: 100%; padding: 12px 14px; font-family: var(--body); font-size: 14.5px;
+    border: 1.5px solid var(--border); border-radius: 12px; background: #FBFBFE; color: var(--ink);
+    transition: border-color 0.15s;
+  }
+  .ex2-select:focus, .ex2-input:focus { outline: none; border-color: var(--violet); background: #fff; }
+  .ex2-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ex2-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  .ex2-btn {
+    font-family: var(--body); font-weight: 700; font-size: 14.5px;
+    background: var(--grad); color: #fff; border: none; border-radius: 12px;
+    padding: 14px 26px; cursor: pointer; letter-spacing: 0.1px;
+    box-shadow: 0 8px 18px -8px rgba(91,61,245,0.55);
+    transition: transform 0.1s, box-shadow 0.15s;
+  }
+  .ex2-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -8px rgba(91,61,245,0.65); }
+  .ex2-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .ex2-btn.ghost { background: #F2F1FB; color: var(--violet-dark); box-shadow: none; }
+  .ex2-btn.ghost:hover { background: #E9E7FA; transform: none; }
+  .ex2-btn.small { padding: 9px 16px; font-size: 13px; border-radius: 10px; }
+
+  .ex2-summary { background: #FAFAFF; border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-bottom: 22px; }
+  .ex2-summary-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 13.5px; border-bottom: 1px dashed var(--border); }
+  .ex2-summary-row:last-child { border-bottom: none; }
+  .ex2-summary-row span:first-child { color: var(--muted); }
+  .ex2-summary-row span:last-child { font-weight: 600; }
+
+  .ex2-loading { text-align: center; padding: 56px 20px; }
+  .ex2-spinner { width: 40px; height: 40px; border-radius: 50%; margin: 0 auto 18px;
+    background: conic-gradient(var(--violet), var(--magenta), var(--violet));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 0);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 0);
+    animation: ex2-spin 0.9s linear infinite; }
+  @keyframes ex2-spin { to { transform: rotate(360deg); } }
+  .ex2-loading-title { font-family: var(--display); font-size: 15.5px; font-weight: 700; }
+  .ex2-loading-sub { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  .ex2-exam-header { display: flex; justify-content: space-between; align-items: center;
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 20px; margin-bottom: 18px; }
+  .ex2-exam-meta { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .ex2-timer { font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--violet); background: #F2F1FB; padding: 6px 14px; border-radius: 100px; }
+
+  .ex2-exam-body { display: grid; grid-template-columns: 1fr 220px; gap: 18px; }
+  .ex2-qpane { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; }
+  .ex2-qnum { font-size: 12px; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .ex2-qtext { font-size: 17px; line-height: 1.55; margin-bottom: 22px; font-weight: 600; }
+  .ex2-opt { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; border: 1.5px solid var(--border); border-radius: 13px; margin-bottom: 10px; cursor: pointer; font-size: 14.5px; transition: all 0.12s; }
+  .ex2-opt:hover { border-color: #C9C4F5; background: #FAFAFF; }
+  .ex2-opt.selected { border-color: var(--violet); background: #F2F1FB; }
+  .ex2-optbullet { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+  .ex2-opt.selected .ex2-optbullet { background: var(--grad); color: #fff; border-color: transparent; }
+  .ex2-qactions { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; align-items: center; }
+
+  .ex2-navpane { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px 16px; height: fit-content; }
+  .ex2-navtitle { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 12px; }
+  .ex2-navgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 18px; }
+  .ex2-navcell {
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 12.5px; font-weight: 700; cursor: pointer; border-radius: 9px;
+    border: 1.5px solid var(--border); background: #FBFBFE; color: var(--ink);
+  }
+  .ex2-navcell.answered { background: var(--green); color: #fff; border-color: var(--green); }
+  .ex2-navcell.review { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .ex2-navcell.current { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .ex2-legend { font-size: 11.5px; display: flex; flex-direction: column; gap: 8px; color: var(--muted); }
+  .ex2-legend-item { display: flex; align-items: center; gap: 8px; }
+  .ex2-legend-swatch { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+
+  .ex2-score-hero { display: flex; align-items: center; gap: 26px; padding: 10px 4px 8px; }
+  .ex2-ring { width: 110px; height: 110px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+  .ex2-ring-inner { position: absolute; inset: 8px; background: #fff; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ex2-ring-num { font-family: var(--display); font-size: 24px; font-weight: 700; line-height: 1; }
+  .ex2-ring-label { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .ex2-score-meta-title { font-family: var(--display); font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+  .ex2-score-meta-sub { font-size: 13.5px; color: var(--muted); }
+
+  .ex2-topic-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .ex2-topic-row:last-child { border-bottom: none; }
+  .ex2-pill { font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 100px; letter-spacing: 0.2px; }
+  .ex2-pill.strong { background: var(--green-bg); color: var(--green); }
+  .ex2-pill.weak { background: var(--red-bg); color: var(--red); }
+
+  .ex2-analysis-block { margin-top: 26px; }
+  .ex2-analysis-h { font-family: var(--display); font-size: 14.5px; font-weight: 700; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .ex2-analysis-h::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--grad); }
+  .ex2-analysis-list { margin: 0; padding-left: 0; list-style: none; font-size: 14px; line-height: 1.6; }
+  .ex2-analysis-list li { padding: 8px 0 8px 22px; position: relative; border-bottom: 1px solid var(--border); }
+  .ex2-analysis-list li:last-child { border-bottom: none; }
+  .ex2-analysis-list li::before { content: '✓'; position: absolute; left: 0; top: 8px; color: var(--violet); font-weight: 700; font-size: 12px; }
+  .ex2-analysis-text { font-size: 14px; line-height: 1.7; color: var(--ink); background: #FAFAFF; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+
+  .ex2-error { background: var(--red-bg); border: 1px solid #F3C6C2; color: var(--red); padding: 14px 16px; border-radius: 12px; font-size: 13.5px; margin-bottom: 18px; }
+  .ex2-footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; }
+
+  @media (max-width: 640px) {
+    .ex2-row, .ex2-row3 { grid-template-columns: 1fr; }
+    .ex2-exam-body { grid-template-columns: 1fr; }
+    .ex2-score-hero { flex-direction: column; text-align: center; }
+  }
+</style>
+
+<div id="ex2-root">
+  <div class="ex2-shell">
+    <div class="ex2-topbar">
+      <div class="ex2-logo">
+        <div class="ex2-logomark"></div>
+        <div class="ex2-brand">Eximo.AI<small>Assessment Intelligence Platform</small></div>
+      </div>
+      <div class="ex2-badge">Live AI Demo</div>
+    </div>
+    <div id="ex2-shell-inner"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const shell = document.getElementById('ex2-shell-inner');
+
+  let state = {
+    screen: 'setup',
+    exam: 'JEE Main',
+    subject: 'Physics',
+    topic: 'Laws of Motion',
+    difficulty: 'Medium',
+    numQ: 5,
+    questions: [],
+    answers: {},
+    marked: {},
+    current: 0,
+    startTimes: {},
+    timeSpent: {},
+    elapsedTimer: null,
+    elapsedSec: 0,
+    analysis: null,
+    error: null
+  };
+
+  async function callClaude(promptText) {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: promptText }]
+      })
+    });
+    if (!response.ok) throw new Error("API error " + response.status);
+    const data = await response.json();
+    const textBlock = data.content.find(b => b.type === "text");
+    if (!textBlock) throw new Error("No text in response");
+    let clean = textBlock.text.trim().replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();
+    return JSON.parse(clean);
+  }
+
+  function render() {
+    if (state.screen === 'setup') renderSetup();
+    else if (state.screen === 'generating') renderLoading("Compiling your mock test", "AI is drafting " + state.subject + " questions on " + state.topic + "...");
+    else if (state.screen === 'admit') renderAdmit();
+    else if (state.screen === 'exam') renderExam();
+    else if (state.screen === 'analyzing') renderLoading("Analyzing your attempt", "Reviewing accuracy, pacing and topic strength...");
+    else if (state.screen === 'results') renderResults();
+  }
+
+  function renderLoading(title, sub) {
+    shell.innerHTML = `
+      <div class="ex2-card ex2-loading">
+        <div class="ex2-spinner"></div>
+        <div class="ex2-loading-title">${title}</div>
+        <div class="ex2-loading-sub">${sub}</div>
+      </div>`;
+  }
+
+  function renderSetup() {
+    shell.innerHTML = `
+      <div class="ex2-card">
+        <div class="ex2-eyebrow">Mock Test Generator</div>
+        <h1 class="ex2-h1">Build a test in seconds</h1>
+        <p class="ex2-sub">One scoped flow, proving one thing well: AI generates a fresh, exam-grade question set on demand, then turns your actual attempt into a real performance report — no teacher, no question bank, no script behind the curtain.</p>
+        ${state.error ? `<div class="ex2-error">${state.error}</div>` : ''}
+        <div class="ex2-row">
+          <div class="ex2-field">
+            <label class="ex2-label">Exam</label>
+            <select class="ex2-select" id="f-exam">
+              <option ${state.exam==='JEE Main'?'selected':''}>JEE Main</option>
+              <option ${state.exam==='NEET'?'selected':''}>NEET</option>
+              <option ${state.exam==='CAT'?'selected':''}>CAT</option>
+              <option ${state.exam==='School Board (Class 10)'?'selected':''}>School Board (Class 10)</option>
+            </select>
+          </div>
+          <div class="ex2-field">
+            <label class="ex2-label">Subject</label>
+            <input class="ex2-input" id="f-subject" value="${state.subject}" placeholder="e.g. Physics" />
+          </div>
+        </div>
+        <div class="ex2-row3">
+          <div class="ex2-field">
+            <label class="ex2-label">Topic</label>
+            <input class="ex2-input" id="f-topic" value="${state.topic}" placeholder="e.g. Laws of Motion" />
+          </div>
+          <div class="ex2-field">
+            <label class="ex2-label">Difficulty</label>
+            <select class="ex2-select" id="f-diff">
+              <option ${state.difficulty==='Easy'?'selected':''}>Easy</option>
+              <option ${state.difficulty==='Medium'?'selected':''}>Medium</option>
+              <option ${state.difficulty==='Hard'?'selected':''}>Hard</option>
+            </select>
+          </div>
+          <div class="ex2-field">
+            <label class="ex2-label">Questions</label>
+            <select class="ex2-select" id="f-num">
+              <option value="5" ${state.numQ==5?'selected':''}>5</option>
+              <option value="8" ${state.numQ==8?'selected':''}>8</option>
+            </select>
+          </div>
+        </div>
+        <button class="ex2-btn" id="btn-generate">Generate test with AI →</button>
+      </div>
+      <div class="ex2-footer-note">CCC-7 POC · every question and report below is generated live, nothing pre-written</div>
+    `;
+    document.getElementById('btn-generate').onclick = onGenerate;
+  }
+
+  async function onGenerate() {
+    state.exam = document.getElementById('f-exam').value;
+    state.subject = document.getElementById('f-subject').value || 'General';
+    state.topic = document.getElementById('f-topic').value || 'General';
+    state.difficulty = document.getElementById('f-diff').value;
+    state.numQ = parseInt(document.getElementById('f-num').value, 10);
+    state.error = null;
+    state.screen = 'generating';
+    render();
+
+    const prompt = `You are generating a mock test for an Indian competitive exam prep platform.
+Exam: ${state.exam}. Subject: ${state.subject}. Topic: ${state.topic}. Difficulty: ${state.difficulty}.
+Generate exactly ${state.numQ} multiple-choice questions, each with exactly 4 options and one correct answer.
+Vary sub-topics within the given topic where possible so a performance breakdown by sub-topic is meaningful.
+Respond with ONLY valid JSON, no markdown fences, no preamble, no commentary. Exact schema:
+{"questions":[{"id":1,"subtopic":"short sub-topic name","question":"question text","options":["opt A text","opt B text","opt C text","opt D text"],"correct":0,"recommended_time_sec":90}]}
+"correct" is the zero-based index of the correct option. Keep question and option text concise.`;
+
+    try {
+      const data = await callClaude(prompt);
+      state.questions = data.questions;
+      state.answers = {};
+      state.marked = {};
+      state.current = 0;
+      state.screen = 'admit';
+    } catch (e) {
+      state.error = "Could not generate the test (" + e.message + "). Please try again.";
+      state.screen = 'setup';
+    }
+    render();
+  }
+
+  function renderAdmit() {
+    shell.innerHTML = `
+      <div class="ex2-card">
+        <div class="ex2-eyebrow">Ready to start</div>
+        <h1 class="ex2-h1">Your test paper is ready</h1>
+        <p class="ex2-sub">Generated fresh, just now — a different set every run.</p>
+        <div class="ex2-summary">
+          <div class="ex2-summary-row"><span>Exam</span><span>${state.exam}</span></div>
+          <div class="ex2-summary-row"><span>Subject</span><span>${state.subject}</span></div>
+          <div class="ex2-summary-row"><span>Topic</span><span>${state.topic}</span></div>
+          <div class="ex2-summary-row"><span>Difficulty</span><span>${state.difficulty}</span></div>
+          <div class="ex2-summary-row"><span>Questions</span><span>${state.questions.length}</span></div>
+        </div>
+        <button class="ex2-btn" id="btn-start">Start test</button>
+      </div>
+    `;
+    document.getElementById('btn-start').onclick = () => {
+      state.screen = 'exam';
+      state.startTimes[state.current] = Date.now();
+      state.elapsedSec = 0;
+      if (state.elapsedTimer) clearInterval(state.elapsedTimer);
+      state.elapsedTimer = setInterval(() => {
+        state.elapsedSec++;
+        const t = document.getElementById('ex2-timer-el');
+        if (t) t.textContent = formatTime(state.elapsedSec);
+      }, 1000);
+      render();
+    };
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = (sec % 60).toString().padStart(2, '0');
+    return m + ':' + s;
+  }
+
+  function goToQuestion(idx) {
+    logTimeForCurrent();
+    state.current = idx;
+    state.startTimes[idx] = Date.now();
+    render();
+  }
+
+  function logTimeForCurrent() {
+    const startedAt = state.startTimes[state.current];
+    if (startedAt) {
+      const spent = Math.round((Date.now() - startedAt) / 1000);
+      state.timeSpent[state.current] = (state.timeSpent[state.current] || 0) + spent;
+    }
+  }
+
+  function renderExam() {
+    const q = state.questions[state.current];
+    const total = state.questions.length;
+    shell.innerHTML = `
+      <div class="ex2-exam-header">
+        <div class="ex2-exam-meta">${state.exam} &middot; ${state.subject}</div>
+        <div class="ex2-timer" id="ex2-timer-el">${formatTime(state.elapsedSec)}</div>
+      </div>
+      <div class="ex2-exam-body">
+        <div class="ex2-qpane">
+          <div class="ex2-qnum">Question ${state.current + 1} of ${total} &middot; ${q.subtopic || state.topic}</div>
+          <div class="ex2-qtext">${q.question}</div>
+          <div id="ex2-options">
+            ${q.options.map((opt, i) => `
+              <div class="ex2-opt ${state.answers[state.current] === i ? 'selected' : ''}" data-idx="${i}">
+                <span class="ex2-optbullet">${String.fromCharCode(65 + i)}</span>
+                <span>${opt}</span>
+              </div>`).join('')}
+          </div>
+          <div class="ex2-qactions">
+            <button class="ex2-btn ghost small" id="btn-clear">Clear response</button>
+            <button class="ex2-btn ghost small" id="btn-mark">${state.marked[state.current] ? 'Unmark review' : 'Mark for review'}</button>
+            <div style="flex:1"></div>
+            ${state.current > 0 ? '<button class="ex2-btn ghost small" id="btn-prev">← Previous</button>' : ''}
+            ${state.current < total - 1
+              ? '<button class="ex2-btn small" id="btn-next">Save & Next →</button>'
+              : '<button class="ex2-btn small" id="btn-submit">Submit test</button>'}
+          </div>
+        </div>
+        <div class="ex2-navpane">
+          <div class="ex2-navtitle">Question map</div>
+          <div class="ex2-navgrid">
+            ${state.questions.map((_, i) => {
+              let cls = 'ex2-navcell';
+              if (i === state.current) cls += ' current';
+              if (state.marked[i]) cls += ' review';
+              else if (state.answers[i] !== undefined) cls += ' answered';
+              return `<div class="${cls}" data-nav="${i}">${i + 1}</div>`;
+            }).join('')}
+          </div>
+          <div class="ex2-legend">
+            <div class="ex2-legend-item"><span class="ex2-legend-swatch" style="background:var(--green)"></span>Answered</div>
+            <div class="ex2-legend-item"><span class="ex2-legend-swatch" style="background:var(--amber)"></span>Marked for review</div>
+            <div class="ex2-legend-item"><span class="ex2-legend-swatch" style="background:#FBFBFE;border:1.5px solid var(--border)"></span>Not visited</div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.querySelectorAll('#ex2-options .ex2-opt').forEach(el => {
+      el.onclick = () => { state.answers[state.current] = parseInt(el.dataset.idx, 10); render(); };
+    });
+    document.getElementById('btn-clear').onclick = () => { delete state.answers[state.current]; render(); };
+    document.getElementById('btn-mark').onclick = () => { state.marked[state.current] = !state.marked[state.current]; render(); };
+    const prevBtn = document.getElementById('btn-prev');
+    if (prevBtn) prevBtn.onclick = () => goToQuestion(state.current - 1);
+    const nextBtn = document.getElementById('btn-next');
+    if (nextBtn) nextBtn.onclick = () => goToQuestion(state.current + 1);
+    const submitBtn = document.getElementById('btn-submit');
+    if (submitBtn) submitBtn.onclick = onSubmit;
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.onclick = () => goToQuestion(parseInt(el.dataset.nav, 10));
+    });
+  }
+
+  async function onSubmit() {
+    logTimeForCurrent();
+    if (state.elapsedTimer) clearInterval(state.elapsedTimer);
+    state.screen = 'analyzing';
+    render();
+
+    const attemptSummary = state.questions.map((q, i) => ({
+      subtopic: q.subtopic || state.topic,
+      question: q.question,
+      correct_answer: q.options[q.correct],
+      student_answer: state.answers[i] !== undefined ? q.options[state.answers[i]] : "Not attempted",
+      was_correct: state.answers[i] === q.correct,
+      time_spent_sec: state.timeSpent[i] || 0,
+      recommended_time_sec: q.recommended_time_sec || 90
+    }));
+
+    const prompt = `You are an exam performance analyst for an Indian competitive exam prep platform.
+A student just attempted a ${state.exam} ${state.subject} mock test on "${state.topic}".
+Here is their attempt data as JSON: ${JSON.stringify(attemptSummary)}
+
+Analyze it and respond with ONLY valid JSON, no markdown fences, no preamble. Exact schema:
+{"score":0,"total":0,"topic_breakdown":[{"subtopic":"name","correct":0,"total":0,"status":"strong or weak"}],"time_management":"one or two sentence assessment of pacing, calling out any question where they spent far more or less time than recommended","strengths":["short bullet","short bullet"],"weaknesses":["short bullet","short bullet"],"answering_strategy_notes":"one or two sentences on strategy issues e.g. guessing pattern, skipped hard questions, rushed early questions","recommended_revision_topics":["short bullet","short bullet"]}
+Keep every bullet under 15 words. Be specific to the actual questions, not generic advice.`;
+
+    try {
+      const data = await callClaude(prompt);
+      state.analysis = data;
+      state.screen = 'results';
+    } catch (e) {
+      state.error = "Could not generate the analysis (" + e.message + ").";
+      state.screen = 'results';
+      state.analysis = null;
+    }
+    render();
+  }
+
+  function renderResults() {
+    const a = state.analysis;
+    const pct = a ? Math.round((a.score / a.total) * 100) : 0;
+    shell.innerHTML = `
+      <div class="ex2-card">
+        ${!a ? `<div class="ex2-error">${state.error || 'Analysis unavailable.'}</div>` : `
+        <div class="ex2-eyebrow">Performance Report</div>
+        <div class="ex2-score-hero">
+          <div class="ex2-ring" style="background: conic-gradient(#5B3DF5 0% ${pct}%, #EAE8F5 ${pct}% 100%);">
+            <div class="ex2-ring-inner">
+              <div class="ex2-ring-num">${a.score}/${a.total}</div>
+              <div class="ex2-ring-label">${pct}% score</div>
+            </div>
+          </div>
+          <div>
+            <div class="ex2-score-meta-title">${state.exam} &middot; ${state.subject}</div>
+            <div class="ex2-score-meta-sub">${state.topic}</div>
+          </div>
+        </div>
+
+        <div class="ex2-analysis-block">
+          <div class="ex2-analysis-h">Topic-wise breakdown</div>
+          ${a.topic_breakdown.map(t => `
+            <div class="ex2-topic-row">
+              <span>${t.subtopic}</span>
+              <span style="display:flex;align-items:center;gap:12px;">
+                <span style="font-weight:600;font-size:13px;">${t.correct}/${t.total}</span>
+                <span class="ex2-pill ${t.status === 'strong' ? 'strong' : 'weak'}">${t.status}</span>
+              </span>
+            </div>`).join('')}
+        </div>
+
+        <div class="ex2-analysis-block">
+          <div class="ex2-analysis-h">Time management</div>
+          <p class="ex2-analysis-text">${a.time_management}</p>
+        </div>
+
+        <div class="ex2-row" style="margin-top:26px;">
+          <div>
+            <div class="ex2-analysis-h">Strengths</div>
+            <ul class="ex2-analysis-list">${a.strengths.map(s => `<li>${s}</li>`).join('')}</ul>
+          </div>
+          <div>
+            <div class="ex2-analysis-h">Weaknesses</div>
+            <ul class="ex2-analysis-list">${a.weaknesses.map(s => `<li>${s}</li>`).join('')}</ul>
+          </div>
+        </div>
+
+        <div class="ex2-analysis-block">
+          <div class="ex2-analysis-h">Answering strategy</div>
+          <p class="ex2-analysis-text">${a.answering_strategy_notes}</p>
+        </div>
+
+        <div class="ex2-analysis-block">
+          <div class="ex2-analysis-h">Recommended revision topics</div>
+          <ul class="ex2-analysis-list">${a.recommended_revision_topics.map(s => `<li>${s}</li>`).join('')}</ul>
+        </div>
+        `}
+        <button class="ex2-btn" style="margin-top:28px;" id="btn-restart">Run another test</button>
+      </div>
+      <div class="ex2-footer-note">Everything above — the questions and this report — was generated live for this attempt.</div>
+    `;
+    document.getElementById('btn-restart').onclick = () => {
+      state = { ...state, screen: 'setup', questions: [], answers: {}, marked: {}, current: 0,
+        startTimes: {}, timeSpent: {}, analysis: null, error: null };
+      render();
+    };
+  }
+
+  render();
+})();
+</script>
